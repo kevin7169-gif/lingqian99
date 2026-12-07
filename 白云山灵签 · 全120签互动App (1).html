@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="白云山灵签" />
+  <link id="manifestLink" rel="manifest" />
+  <link id="appleIconLink" rel="apple-touch-icon" />
+  <title>白云山灵签 · 全120签互动App</title>
+  <style>
+    :root {
+      --bg-dark: #09090c;
+      --bg-card: #121218;
+      --bg-elevated: #1b1b24;
+      --paper-yellow: #f5d15c;
+      --paper-light: #fae17d;
+      --paper-shade: #e2b838;
+      --vermilion: #c92a2a;
+      --vermilion-deep: #8f1616;
+      --text-main: #f5f2eb;
+      --text-muted: #a8a29e;
+      --accent-gold: #eab308;
+      --accent-gold-bright: #fde047;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(234, 179, 8, 0.16) 0%, transparent 56%),
+        linear-gradient(180deg, #07070a 0%, #101016 58%, #07070a 100%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 14px 12px 76px;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border: 1px solid rgba(234, 179, 8, 0.38);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #fae17d 0%, #eab308 60%, #b45309 100%);
+      border: 2px solid var(--vermilion);
+      color: var(--vermilion-deep);
+      font-family: "KaiTi", "STKaiti", serif;
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(234, 179, 8, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--paper-light);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      background: rgba(234, 179, 8, 0.1);
+      color: var(--paper-light);
+    }
+
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 11px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.22) 0%, rgba(234, 179, 8, 0.12) 100%);
+      color: var(--paper-light);
+      border-color: var(--accent-gold);
+      box-shadow: 0 6px 18px rgba(234, 179, 8, 0.15);
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+    }
+
+    .panel-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--paper-light);
+      margin-bottom: 10px;
+    }
+
+    .muted {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .altar-box {
+      background: radial-gradient(circle at 50% 65%, rgba(234, 179, 8, 0.14) 0%, rgba(16, 16, 24, 0.96) 72%);
+      border: 1px solid rgba(234, 179, 8, 0.25);
+      border-radius: 14px;
+      padding: 12px 12px 10px;
+      margin-bottom: 12px;
+    }
+
+    .altar-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .altar-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #101117 0%, #1b1b24 62%, #24211b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #incenseCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #facc15 0%, #eab308 55%, #ca8a04 100%);
+      color: #161105;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(234, 179, 8, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary.shaking {
+      animation: shakeAnim 0.45s ease-in-out infinite;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-3deg) scale(1.02); }
+      75% { transform: rotate(3deg) scale(1.02); }
+    }
+
+    .btn-dark {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-dark:hover, .btn-dark.active-flag {
+      border-color: var(--accent-gold);
+      color: var(--paper-light);
+    }
+
+    select.chip-select, input.chip-input, input.search-input {
+      background: #0c0c11;
+      color: var(--paper-light);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12.5px;
+    }
+
+    input.chip-input {
+      width: 108px;
+    }
+
+    input.search-input {
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .slip-stage {
+      background: #e5e5e7;
+      border-radius: 14px;
+      padding: 18px 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .yellow-slip {
+      width: 100%;
+      max-width: 430px;
+      background: linear-gradient(180deg, var(--paper-light) 0%, var(--paper-yellow) 65%, var(--paper-shade) 100%);
+      color: var(--vermilion);
+      border: 3px solid var(--vermilion);
+      outline: 3px solid var(--paper-yellow);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), inset 0 0 0 2px rgba(201, 42, 42, 0.45);
+      padding: 14px 12px;
+      position: relative;
+    }
+
+    .slip-inner-border {
+      border: 2px solid var(--vermilion);
+      padding: 12px 10px;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(201, 42, 42, 0.02) 0px,
+        rgba(201, 42, 42, 0.02) 2px,
+        transparent 2px,
+        transparent 16px
+      );
+    }
+
+    .vertical-columns {
+      display: flex;
+      flex-direction: row-reverse;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      min-height: 220px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--vermilion);
+    }
+
+    .v-col {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-family: "KaiTi", "STKaiti", "BiauKai", "Songti SC", serif;
+      font-weight: 700;
+      color: var(--vermilion);
+      letter-spacing: 2px;
+      line-height: 1.38;
+    }
+
+    .v-col.title-col {
+      font-size: 16px;
+      font-weight: 900;
+      border-left: 1.5px solid var(--vermilion);
+      padding-left: 6px;
+      letter-spacing: 3px;
+    }
+
+    .v-col.poem-col {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+    }
+
+    .v-col.meta-col {
+      font-size: 11px;
+      letter-spacing: 1px;
+      line-height: 1.25;
+      max-height: 215px;
+    }
+
+    .slip-bottom-box {
+      margin-top: 10px;
+      border: 1.5px solid var(--vermilion);
+      padding: 8px 10px;
+      color: var(--vermilion);
+      font-family: "KaiTi", "STKaiti", "Songti SC", serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+
+    .slip-bottom-label {
+      display: inline-block;
+      background: var(--vermilion);
+      color: var(--paper-light);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      margin-bottom: 4px;
+      font-family: sans-serif;
+    }
+
+    .plain-section {
+      margin-top: 14px;
+      background: #0d0d12;
+      border: 1px solid rgba(234, 179, 8, 0.25);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .plain-headline {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--paper-light);
+      margin-bottom: 8px;
+    }
+
+    .plain-row {
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .plain-tag {
+      color: var(--accent-gold);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .matters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .matters-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .matter-card {
+      background: #14141c;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .matter-key {
+      color: var(--paper-light);
+      font-weight: 800;
+    }
+
+    .voice-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .slip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .slip-mini-card {
+      background: #14141c;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 11px;
+      padding: 10px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-main);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .slip-mini-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .mini-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--paper-light);
+      margin-bottom: 4px;
+    }
+
+    .mini-rank {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(234, 179, 8, 0.14);
+      color: var(--accent-gold-bright);
+    }
+
+    .mini-story {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .guide-step {
+      background: #14141c;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .guide-step strong {
+      color: var(--paper-light);
+    }
+
+    .install-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      font-size: 12.5px;
+    }
+
+    .install-banner.show {
+      display: flex;
+    }
+
+    .status-toast {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--paper-light);
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Brand Header -->
+    <header class="topbar">
+      <div class="brand-left">
+        <div class="app-emblem">籤</div>
+        <div>
+          <div class="brand-title">白云山灵签 · 全120签互动App</div>
+          <div class="brand-sub">舒心鸟语 · 山涧流水 · 古琴泛音 · 三足白瓷香炉</div>
+        </div>
+      </div>
+      <div class="badge-row">
+        <span class="badge">鸟语+流水+泛音</span>
+        <span class="badge">120 签全集</span>
+        <span class="badge">标准 index.html</span>
+      </div>
+    </header>
+
+    <!-- PWA / Desktop Install Banner -->
+    <div class="install-banner" id="installBanner">
+      <span>可将本灵签 App 添加到手机/电脑桌面，像原生 App 一样一键打开。</span>
+      <button class="btn-primary" id="installAppBtn" type="button">安装到桌面</button>
+    </div>
+
+    <!-- Three Main Tabs Navigation -->
+    <nav class="tab-bar" aria-label="主功能导航">
+      <button class="tab-btn active" id="tabDrawBtn" type="button">✦ 摇签解签</button>
+      <button class="tab-btn" id="tabListBtn" type="button">☷ 120签总览</button>
+      <button class="tab-btn" id="tabGuideBtn" type="button">⚙ 网址部署与使用</button>
+    </nav>
+
+    <!-- Tab 1: Draw & Interpretation -->
+    <main class="tab-view active" id="viewDraw">
+      <section class="panel">
+        <!-- Three-Legged White Porcelain Censer & Three Incense Sticks Smoke Canvas -->
+        <div class="altar-box">
+          <div class="altar-header">
+            <div>
+              <strong style="color: var(--paper-light); font-size: 13.5px;">三足白瓷香炉 · 三支清香袅袅冒烟</strong>
+              <span class="muted" id="incenseStatus">（燃香冒烟中）</span>
+            </div>
+            <div class="control-row">
+              <button class="btn-dark active-flag" id="toggleSmokeBtn" type="button">☁ 冒烟特效：开</button>
+              <button class="btn-dark" id="relightBtn" type="button">🔥 敬三柱香</button>
+            </div>
+          </div>
+          <div class="altar-canvas-wrap">
+            <canvas id="incenseCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="panel-title">
+          <span>抽签选签与语音朗读（第 1 签 ～ 第 120 签）</span>
+          <span class="muted" id="voiceStatus">待命 · 鸟语轻鸣、微弱山涧水声与古琴泛音已就绪</span>
+        </div>
+
+        <div class="control-row">
+          <button class="btn-primary" id="drawBtn" type="button">✦ 诚心摇签</button>
+          <button class="btn-dark" id="toggleBirdBtn" type="button">🕊 舒心鸟语：开（点此起音）</button>
+          <select class="chip-select" id="ambienceLayerSelect" aria-label="背景音层次">
+            <option value="BOTH" selected>🌿 叠层：山涧流水 + 古琴泛音</option>
+            <option value="STREAM">💧 仅山涧流水（轻柔）</option>
+            <option value="QIN">🎵 仅古琴泛音（空灵）</option>
+            <option value="OFF">🔇 仅鸟语（关叠层）</option>
+          </select>
+          <button class="btn-dark active-flag" id="toggleSoundBtn" type="button">🪵 木筒音效：开</button>
+          <button class="btn-dark" id="testSoundBtn" type="button">🔔 试听摇筒</button>
+          <select class="chip-select" id="slipSelect" aria-label="选择签号"></select>
+          <input class="chip-input" id="jumpNumInput" type="number" min="1" max="120" placeholder="签号 1~120" aria-label="输入签号跳转" />
+          <button class="btn-dark" id="jumpBtn" type="button">跳转</button>
+          <button class="btn-dark" id="prevSlipBtn" type="button">上一签</button>
+          <button class="btn-dark" id="nextSlipBtn" type="button">下一签</button>
+        </div>
+
+        <div class="voice-bar">
+          <button class="btn-dark" id="speakSlipBtn" type="button">🔊 语音朗读签文与白话</button>
+          <select class="chip-select" id="rateSelect" aria-label="语速">
+            <option value="0.85">0.85x 慢速</option>
+            <option value="1.0" selected>1.0x 标准</option>
+            <option value="1.15">1.15x 较快</option>
+          </select>
+          <button class="btn-dark" id="stopSpeakBtn" type="button">停止</button>
+          <button class="btn-dark" id="bookmarkBtn" type="button">★ 本次暂存标记</button>
+          <span class="muted" id="bookmarkInfo"></span>
+        </div>
+        <div class="status-toast" id="feedbackToast" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <span>黄纸朱字传统签谱 &amp; 白话解析</span>
+          <span class="muted" id="slipCounterText"></span>
+        </div>
+
+        <div class="slip-stage">
+          <div class="yellow-slip" id="yellowSlipCard"></div>
+        </div>
+
+        <div class="plain-section" id="plainSection"></div>
+      </section>
+    </main>
+
+    <!-- Tab 2: 120 Slips Overview & Filter -->
+    <section class="tab-view" id="viewList">
+      <div class="panel">
+        <div class="panel-title">
+          <span>全 120 签快速检索与筛选</span>
+          <span class="muted" id="filterCountText">共 120 签</span>
+        </div>
+
+        <div class="control-row">
+          <input class="search-input" id="searchSlipInput" type="text" placeholder="搜签号、典故或签诗关键词（如：古镜、太公、120）" />
+          <select class="chip-select" id="rankFilterSelect" aria-label="筛选签等">
+            <option value="ALL">全部签等</option>
+            <option value="上签">仅看上签</option>
+            <option value="中签">仅看中签</option>
+            <option value="中平签">仅看中平签</option>
+          </select>
+          <button class="btn-dark" id="resetFilterBtn" type="button">重置</button>
+        </div>
+
+        <div class="slip-grid" id="slipGrid"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Deployment & Usage Guide -->
+    <section class="tab-view" id="viewGuide">
+      <div class="panel">
+        <div class="panel-title">
+          <span>直接部署成网址链接指南</span>
+          <span class="muted">单文件 index.html · 无需打包编译</span>
+        </div>
+
+        <div class="guide-step">
+          <strong>1. 拖放秒得网址（Netlify Drop / Cloudflare Pages）：</strong><br />
+          把本文件命名为 <code>index.html</code> 放入一个空文件夹，打开对应静态托管页把文件夹拖入即可生成可访问网址。
+        </div>
+        <div class="guide-step">
+          <strong>2. 免费长期托管（GitHub Pages）：</strong><br />
+          新建一个公开仓库，上传 <code>index.html</code>，在仓库设置中开启 GitHub Pages（选择主分支根目录），稍等片刻即可获得专属网址。
+        </div>
+        <div class="guide-step">
+          <strong>3. 零本地内档、纯内存运行：</strong><br />
+          全部签文数据、香炉冒烟动画、木筒摇签合成音效、舒心鸟语 + 山涧流水 + 古琴泛音背景音与语音播报均内置在单个 <code>index.html</code> 内，纯内存运行，不写入任何外部配置或本地内档。
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function showFeedback(msg) {
+        const el = document.getElementById("feedbackToast");
+        if (el) {
+          el.textContent = msg || "";
+        }
+      }
+
+      // Generate dynamic PWA icons and manifest in memory
+      function createAppIconDataUrl(size) {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#f5d15c";
+        ctx.fillRect(0, 0, size, size);
+        ctx.strokeStyle = "#c92a2a";
+        ctx.lineWidth = Math.max(4, Math.round(size * 0.06));
+        ctx.strokeRect(ctx.lineWidth, ctx.lineWidth, size - ctx.lineWidth * 2, size - ctx.lineWidth * 2);
+        ctx.fillStyle = "#c92a2a";
+        ctx.font = "bold " + Math.round(size * 0.48) + "px KaiTi, STKaiti, serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("籤", size / 2, size / 2 + size * 0.02);
+        return canvas.toDataURL("image/png");
+      }
+
+      try {
+        const icon192 = createAppIconDataUrl(192);
+        const icon512 = createAppIconDataUrl(512);
+        document.getElementById("appleIconLink").href = icon192;
+        const manifestObj = {
+          name: "白云山灵签 · 全120签互动App",
+          short_name: "白云山灵签",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#09090c",
+          theme_color: "#0b0b0f",
+          icons: [
+            { src: icon192, sizes: "192x192", type: "image/png" },
+            { src: icon512, sizes: "512x512", type: "image/png" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        document.getElementById("manifestLink").href = URL.createObjectURL(blob);
+      } catch (err) {
+        // Ignore manifest errors in restricted sandbox environments
+      }
+
+      let deferredInstallPrompt = null;
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        document.getElementById("installBanner").classList.add("show");
+      });
+
+      document.getElementById("installAppBtn").addEventListener("click", function () {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.finally(function () {
+          deferredInstallPrompt = null;
+          document.getElementById("installBanner").classList.remove("show");
+        });
+      });
+
+      // Web Audio Synthesizer: Peaceful Birdsong + Soft Mountain Stream + Guqin Harmonics + Wooden Tube Shake
+      const soundState = {
+        woodEnabled: true,
+        birdEnabled: true,
+        ambienceMode: "BOTH", // BOTH | STREAM | QIN | OFF
+        birdStarted: false,
+        birdTimer: null,
+        qinTimer: null,
+        birdMasterGain: null,
+        streamGain: null,
+        streamStarted: false,
+        qinGain: null,
+        ctx: null
+      };
+
+      // Pentatonic frequencies (D5, E5, F#5, A5, B5, D6, E6) for ethereal guqin harmonics
+      const QIN_HARMONIC_FREQS = [587.33, 659.25, 739.99, 880.0, 987.77, 1174.66, 1318.51];
+
+      function ensureAudioContext() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!soundState.ctx) {
+            soundState.ctx = new AudioCtx();
+          }
+          if (soundState.ctx.state === "suspended") {
+            soundState.ctx.resume().catch(function () {});
+          }
+          if (!soundState.birdMasterGain && soundState.ctx) {
+            const g = soundState.ctx.createGain();
+            g.gain.setValueAtTime(0.055, soundState.ctx.currentTime);
+            g.connect(soundState.ctx.destination);
+            soundState.birdMasterGain = g;
+          }
+          if (!soundState.qinGain && soundState.ctx) {
+            const qg = soundState.ctx.createGain();
+            qg.gain.setValueAtTime(0.032, soundState.ctx.currentTime);
+            qg.connect(soundState.ctx.destination);
+            soundState.qinGain = qg;
+          }
+          if (!soundState.streamGain && soundState.ctx) {
+            const sg = soundState.ctx.createGain();
+            sg.gain.setValueAtTime(0.0001, soundState.ctx.currentTime);
+            sg.connect(soundState.ctx.destination);
+            soundState.streamGain = sg;
+          }
+          return soundState.ctx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function startMountainStreamLayer(ctx) {
+        if (!ctx || !soundState.streamGain || soundState.streamStarted) return;
+        soundState.streamStarted = true;
+
+        const bufSeconds = 4;
+        const sampleRate = ctx.sampleRate;
+        const length = sampleRate * bufSeconds;
+        const noiseBuffer = ctx.createBuffer(1, length, sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.994 * b0 + white * 0.04;
+          b1 = 0.965 * b1 + white * 0.06;
+          b2 = 0.82 * b2 + white * 0.12;
+          data[i] = (b0 + b1 + b2 + white * 0.05) * 0.45;
+        }
+
+        const source = ctx.createBufferSource();
+        source.buffer = noiseBuffer;
+        source.loop = true;
+
+        const bandpass = ctx.createBiquadFilter();
+        bandpass.type = "bandpass";
+        bandpass.frequency.setValueAtTime(680, ctx.currentTime);
+        bandpass.Q.setValueAtTime(0.65, ctx.currentTime);
+
+        const lowpass = ctx.createBiquadFilter();
+        lowpass.type = "lowpass";
+        lowpass.frequency.setValueAtTime(1650, ctx.currentTime);
+
+        // Slow LFO modulation for gentle stream flow variation
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        lfo.type = "sine";
+        lfo.frequency.setValueAtTime(0.14, ctx.currentTime);
+        lfoGain.gain.setValueAtTime(0.0045, ctx.currentTime);
+        lfo.connect(lfoGain);
+        lfoGain.connect(soundState.streamGain.gain);
+
+        source.connect(bandpass);
+        bandpass.connect(lowpass);
+        lowpass.connect(soundState.streamGain);
+
+        source.start(ctx.currentTime);
+        lfo.start(ctx.currentTime);
+      }
+
+      function playGuqinHarmonicNote(ctx) {
+        if (!ctx || !soundState.qinGain || ctx.state === "suspended") return;
+
+        const now = ctx.currentTime + 0.03;
+        const baseFreq = QIN_HARMONIC_FREQS[Math.floor(Math.random() * QIN_HARMONIC_FREQS.length)];
+        const duration = 2.4 + Math.random() * 1.1;
+
+        const oscMain = ctx.createOscillator();
+        const oscOver = ctx.createOscillator();
+        const overGain = ctx.createGain();
+        const noteGain = ctx.createGain();
+
+        oscMain.type = "sine";
+        oscMain.frequency.setValueAtTime(baseFreq, now);
+
+        oscOver.type = "sine";
+        oscOver.frequency.setValueAtTime(baseFreq * 2, now);
+        overGain.gain.setValueAtTime(0.18, now);
+        overGain.gain.exponentialRampToValueAtTime(0.001, now + duration * 0.55);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.linearRampToValueAtTime(0.55, now + 0.045);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        oscMain.connect(noteGain);
+        oscOver.connect(overGain);
+        overGain.connect(noteGain);
+        noteGain.connect(soundState.qinGain);
+
+        oscMain.start(now);
+        oscOver.start(now);
+        oscMain.stop(now + duration + 0.05);
+        oscOver.stop(now + duration + 0.05);
+      }
+
+      function scheduleNextQinHarmonic() {
+        if (soundState.qinTimer) {
+          clearTimeout(soundState.qinTimer);
+          soundState.qinTimer = null;
+        }
+        const hasQin = soundState.birdEnabled && soundState.birdStarted &&
+          (soundState.ambienceMode === "BOTH" || soundState.ambienceMode === "QIN");
+        if (!hasQin) return;
+
+        const delayMs = 4200 + Math.floor(Math.random() * 4300);
+        soundState.qinTimer = setTimeout(function () {
+          const ctx = ensureAudioContext();
+          if (ctx) {
+            playGuqinHarmonicNote(ctx);
+          }
+          scheduleNextQinHarmonic();
+        }, delayMs);
+      }
+
+      function syncAmbienceLayers() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const active = soundState.birdEnabled && soundState.birdStarted;
+        const wantStream = active && (soundState.ambienceMode === "BOTH" || soundState.ambienceMode === "STREAM");
+        const wantQin = active && (soundState.ambienceMode === "BOTH" || soundState.ambienceMode === "QIN");
+
+        if (wantStream) {
+          startMountainStreamLayer(ctx);
+          if (soundState.streamGain) {
+            const targetVol = soundState.ambienceMode === "BOTH" ? 0.015 : 0.022;
+            soundState.streamGain.gain.setTargetAtTime(targetVol, ctx.currentTime, 0.35);
+          }
+        } else if (soundState.streamGain) {
+          soundState.streamGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25);
+        }
+
+        if (soundState.qinGain) {
+          const targetQin = soundState.ambienceMode === "BOTH" ? 0.028 : 0.036;
+          soundState.qinGain.gain.setTargetAtTime(wantQin ? targetQin : 0.0001, ctx.currentTime, 0.25);
+        }
+
+        if (wantQin) {
+          scheduleNextQinHarmonic();
+        } else if (soundState.qinTimer) {
+          clearTimeout(soundState.qinTimer);
+          soundState.qinTimer = null;
+        }
+      }
+
+      function playSingleBirdNote(ctx, startTime, duration, startFreq, endFreq, peakVol) {
+        if (!soundState.birdMasterGain) return;
+
+        const osc = ctx.createOscillator();
+        const vibrato = ctx.createOscillator();
+        const vibratoGain = ctx.createGain();
+        const noteGain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(startFreq, startTime);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(500, endFreq), startTime + duration);
+
+        vibrato.type = "sine";
+        vibrato.frequency.setValueAtTime(22 + Math.random() * 14, startTime);
+        vibratoGain.gain.setValueAtTime(38 + Math.random() * 35, startTime);
+        vibrato.connect(vibratoGain);
+        vibratoGain.connect(osc.frequency);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(4200, startTime);
+        filter.Q.setValueAtTime(1.1, startTime);
+
+        const attack = Math.min(0.018, duration * 0.25);
+        const release = Math.max(0.025, duration * 0.45);
+        noteGain.gain.setValueAtTime(0.0001, startTime);
+        noteGain.gain.linearRampToValueAtTime(peakVol, startTime + attack);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + Math.max(attack + 0.02, duration));
+
+        osc.connect(filter);
+        filter.connect(noteGain);
+        noteGain.connect(soundState.birdMasterGain);
+
+        vibrato.start(startTime);
+        osc.start(startTime);
+        vibrato.stop(startTime + duration + release);
+        osc.stop(startTime + duration + release);
+      }
+
+      function triggerPeacefulBirdPhrase(forceEvenIfMuted) {
+        if (!forceEvenIfMuted && (!soundState.birdEnabled || !soundState.birdStarted)) return;
+        const ctx = ensureAudioContext();
+        if (!ctx || !soundState.birdMasterGain || ctx.state === "suspended") return;
+
+        const now = ctx.currentTime + 0.02;
+        const patternType = Math.floor(Math.random() * 3);
+
+        if (patternType === 0) {
+          const f1 = 2150 + Math.random() * 520;
+          playSingleBirdNote(ctx, now, 0.11, f1, f1 * 1.16, 0.45);
+          playSingleBirdNote(ctx, now + 0.15, 0.13, f1 * 1.08, f1 * 0.92, 0.42);
+        } else if (patternType === 1) {
+          const base = 1920 + Math.random() * 460;
+          playSingleBirdNote(ctx, now, 0.09, base, base * 1.22, 0.40);
+          playSingleBirdNote(ctx, now + 0.12, 0.09, base * 1.18, base * 1.32, 0.44);
+          playSingleBirdNote(ctx, now + 0.25, 0.16, base * 1.25, base * 0.88, 0.38);
+        } else {
+          const fStart = 2380 + Math.random() * 480;
+          playSingleBirdNote(ctx, now, 0.18, fStart, fStart * 0.82, 0.36);
+        }
+      }
+
+      function scheduleNextBirdCall() {
+        if (soundState.birdTimer) {
+          clearTimeout(soundState.birdTimer);
+          soundState.birdTimer = null;
+        }
+        if (!soundState.birdEnabled || !soundState.birdStarted) return;
+
+        const delayMs = 2400 + Math.floor(Math.random() * 3000);
+        soundState.birdTimer = setTimeout(function () {
+          triggerPeacefulBirdPhrase(false);
+          scheduleNextBirdCall();
+        }, delayMs);
+      }
+
+      function activatePeacefulBirds() {
+        const ctx = ensureAudioContext();
+        if (!ctx || !soundState.birdMasterGain) return;
+        soundState.birdStarted = true;
+        if (soundState.birdEnabled) {
+          soundState.birdMasterGain.gain.setTargetAtTime(0.055, ctx.currentTime, 0.15);
+          triggerPeacefulBirdPhrase(true);
+          scheduleNextBirdCall();
+          syncAmbienceLayers();
+          if (soundState.ambienceMode === "BOTH" || soundState.ambienceMode === "QIN") {
+            setTimeout(function () {
+              if (soundState.birdEnabled && soundState.birdStarted) {
+                playGuqinHarmonicNote(ctx);
+              }
+            }, 900);
+          }
+        }
+        updateBirdButtonUI();
+      }
+
+      function updateBirdButtonUI() {
+        const btn = document.getElementById("toggleBirdBtn");
+        if (!soundState.birdEnabled) {
+          btn.textContent = "🕊 舒心鸟语：关";
+          btn.classList.remove("active-flag");
+        } else if (!soundState.birdStarted) {
+          btn.textContent = "🕊 舒心鸟语：开（点此起音）";
+          btn.classList.add("active-flag");
+        } else {
+          btn.textContent = "🕊 舒心鸟语：轻鸣中";
+          btn.classList.add("active-flag");
+        }
+      }
+
+      function unlockAudioOnFirstGesture() {
+        if (soundState.birdEnabled && !soundState.birdStarted) {
+          activatePeacefulBirds();
+        } else {
+          ensureAudioContext();
+        }
+      }
+
+      function triggerWoodKnock(ctx, startTime, intensity, pitchScale) {
+        const oscBody = ctx.createOscillator();
+        const gainBody = ctx.createGain();
+        oscBody.type = "triangle";
+        const baseFreq = (155 + Math.random() * 48) * pitchScale;
+        oscBody.frequency.setValueAtTime(baseFreq * 1.35, startTime);
+        oscBody.frequency.exponentialRampToValueAtTime(baseFreq * 0.62, startTime + 0.055);
+        gainBody.gain.setValueAtTime(0.0001, startTime);
+        gainBody.gain.linearRampToValueAtTime(0.24 * intensity, startTime + 0.004);
+        gainBody.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.065);
+        oscBody.connect(gainBody);
+        gainBody.connect(ctx.destination);
+        oscBody.start(startTime);
+        oscBody.stop(startTime + 0.07);
+
+        const oscStick = ctx.createOscillator();
+        const gainStick = ctx.createGain();
+        oscStick.type = "sine";
+        const stickFreq = (690 + Math.random() * 340) * pitchScale;
+        oscStick.frequency.setValueAtTime(stickFreq * 1.18, startTime);
+        oscStick.frequency.exponentialRampToValueAtTime(stickFreq * 0.78, startTime + 0.032);
+        gainStick.gain.setValueAtTime(0.0001, startTime);
+        gainStick.gain.linearRampToValueAtTime(0.12 * intensity, startTime + 0.002);
+        gainStick.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.036);
+        oscStick.connect(gainStick);
+        gainStick.connect(ctx.destination);
+        oscStick.start(startTime);
+        oscStick.stop(startTime + 0.04);
+
+        const bufLen = Math.floor(ctx.sampleRate * 0.035);
+        const noiseBuf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+        const chData = noiseBuf.getChannelData(0);
+        for (let i = 0; i < bufLen; i++) {
+          chData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.008));
+        }
+        const noiseSrc = ctx.createBufferSource();
+        noiseSrc.buffer = noiseBuf;
+
+        const bandpass = ctx.createBiquadFilter();
+        bandpass.type = "bandpass";
+        bandpass.frequency.setValueAtTime(1150 + Math.random() * 550, startTime);
+        bandpass.Q.setValueAtTime(2.6, startTime);
+
+        const gainNoise = ctx.createGain();
+        gainNoise.gain.setValueAtTime(0.18 * intensity, startTime);
+        gainNoise.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.032);
+
+        noiseSrc.connect(bandpass);
+        bandpass.connect(gainNoise);
+        gainNoise.connect(ctx.destination);
+        noiseSrc.start(startTime);
+        noiseSrc.stop(startTime + 0.035);
+      }
+
+      function playBambooTubeShakeSound(forcePlay) {
+        if (!forcePlay && !soundState.woodEnabled) return 0;
+        const ctx = ensureAudioContext();
+        if (!ctx) return 0;
+
+        const now = ctx.currentTime + 0.01;
+        const totalDuration = 0.72;
+        const hits = 17;
+
+        for (let i = 0; i < hits; i++) {
+          const progress = i / (hits - 1);
+          const t = now + Math.pow(progress, 1.18) * 0.56;
+          const subStickCount = i % 3 === 0 ? 2 : 1;
+          for (let s = 0; s < subStickCount; s++) {
+            const offset = s * (0.011 + Math.random() * 0.009);
+            const env = (0.55 + 0.45 * Math.sin(progress * Math.PI)) * (0.75 + Math.random() * 0.35);
+            triggerWoodKnock(ctx, t + offset, env, 0.94 + Math.random() * 0.14);
+          }
+        }
+
+        triggerWoodKnock(ctx, now + 0.61, 0.95, 1.08);
+        triggerWoodKnock(ctx, now + 0.68, 0.72, 1.16);
+        return totalDuration;
+      }
+
+      // Three-Legged White Porcelain Censer & Three Incense Sticks Canvas Animation
+      const incenseCanvas = document.getElementById("incenseCanvas");
+      const ictx = incenseCanvas.getContext("2d");
+      const smokeState = {
+        enabled: true,
+        boostUntil: 0,
+        particles: [],
+        tick: 0
+      };
+
+      function resizeIncenseCanvas() {
+        const rect = incenseCanvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(280, Math.floor(rect.width));
+        const h = Math.max(150, Math.floor(rect.height));
+        incenseCanvas.width = w * dpr;
+        incenseCanvas.height = h * dpr;
+        ictx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function getStickTips(w, h) {
+        const cx = w * 0.5;
+        const baseY = h * 0.72;
+        const tipY = h * 0.27;
+        return [
+          { x: cx - 15, baseY: baseY, tipX: cx - 22, tipY: tipY + 4 },
+          { x: cx,      baseY: baseY, tipX: cx,      tipY: tipY - 4 },
+          { x: cx + 15, baseY: baseY, tipX: cx + 22, tipY: tipY + 5 }
+        ];
+      }
+
+      function spawnSmokeFromTips(w, h) {
+        if (!smokeState.enabled) return;
+        const now = Date.now();
+        const boosted = now < smokeState.boostUntil;
+        const tips = getStickTips(w, h);
+        const countPerTip = boosted ? 2 : 1;
+
+        tips.forEach(function (tip, idx) {
+          for (let k = 0; k < countPerTip; k++) {
+            if (Math.random() < (boosted ? 0.95 : 0.68)) {
+              smokeState.particles.push({
+                x: tip.tipX + (Math.random() - 0.5) * 2.5,
+                y: tip.tipY,
+                vx: (Math.random() - 0.5) * 0.35 + (idx - 1) * 0.12,
+                vy: -(0.55 + Math.random() * 0.45) * (boosted ? 1.35 : 1),
+                radius: 2.2 + Math.random() * 1.8,
+                maxRadius: (13 + Math.random() * 11) * (boosted ? 1.25 : 1),
+                alpha: boosted ? 0.46 : 0.32,
+                phase: Math.random() * Math.PI * 2,
+                swirlSpeed: 0.035 + Math.random() * 0.025
+              });
+            }
+          }
+        });
+      }
+
+      function drawWhiteTripodCenser(w, h) {
+        const cx = w * 0.5;
+        const baseShadowY = h * 0.90;
+
+        ictx.save();
+        ictx.fillStyle = "rgba(0, 0, 0, 0.38)";
+        ictx.beginPath();
+        ictx.ellipse(cx, baseShadowY + 3, 62, 7, 0, 0, Math.PI * 2);
+        ictx.fill();
+
+        const legOffsets = [-34, 0, 34];
+        legOffsets.forEach(function (dx, idx) {
+          const lx = cx + dx;
+          const ly = idx === 1 ? h * 0.85 : h * 0.87;
+          const gradLeg = ictx.createLinearGradient(lx - 8, ly - 10, lx + 8, ly + 8);
+          gradLeg.addColorStop(0, "#f8fafc");
+          gradLeg.addColorStop(0.55, "#cbd5e1");
+          gradLeg.addColorStop(1, "#64748b");
+          ictx.fillStyle = gradLeg;
+          ictx.beginPath();
+          ictx.moveTo(lx - 7, ly - 8);
+          ictx.quadraticCurveTo(lx - 9, ly + 4, lx - 5, ly + 8);
+          ictx.lineTo(lx + 5, ly + 8);
+          ictx.quadraticCurveTo(lx + 9, ly + 4, lx + 7, ly - 8);
+          ictx.closePath();
+          ictx.fill();
+        });
+
+        const earGrad = ictx.createLinearGradient(cx - 48, h * 0.58, cx + 48, h * 0.68);
+        earGrad.addColorStop(0, "#e2e8f0");
+        earGrad.addColorStop(0.5, "#ffffff");
+        earGrad.addColorStop(1, "#94a3b8");
+        ictx.fillStyle = earGrad;
+
+        ictx.beginPath();
+        ictx.moveTo(cx - 40, h * 0.65);
+        ictx.quadraticCurveTo(cx - 52, h * 0.57, cx - 44, h * 0.55);
+        ictx.quadraticCurveTo(cx - 37, h * 0.56, cx - 35, h * 0.63);
+        ictx.closePath();
+        ictx.fill();
+
+        ictx.beginPath();
+        ictx.moveTo(cx + 40, h * 0.65);
+        ictx.quadraticCurveTo(cx + 52, h * 0.57, cx + 44, h * 0.55);
+        ictx.quadraticCurveTo(cx + 37, h * 0.56, cx + 35, h * 0.63);
+        ictx.closePath();
+        ictx.fill();
+
+        const bodyGrad = ictx.createLinearGradient(cx - 46, h * 0.62, cx + 46, h * 0.85);
+        bodyGrad.addColorStop(0, "#ffffff");
+        bodyGrad.addColorStop(0.45, "#eef2f6");
+        bodyGrad.addColorStop(0.82, "#cbd5e1");
+        bodyGrad.addColorStop(1, "#94a3b8");
+        ictx.fillStyle = bodyGrad;
+        ictx.beginPath();
+        ictx.moveTo(cx - 38, h * 0.64);
+        ictx.bezierCurveTo(cx - 54, h * 0.70, cx - 48, h * 0.84, cx, h * 0.85);
+        ictx.bezierCurveTo(cx + 48, h * 0.84, cx + 54, h * 0.70, cx + 38, h * 0.64);
+        ictx.closePath();
+        ictx.fill();
+
+        ictx.fillStyle = "#e2e8f0";
+        ictx.beginPath();
+        ictx.ellipse(cx, h * 0.64, 39, 7.5, 0, 0, Math.PI * 2);
+        ictx.fill();
+
+        ictx.fillStyle = "#d6c7a8";
+        ictx.beginPath();
+        ictx.ellipse(cx, h * 0.645, 32, 5, 0, 0, Math.PI * 2);
+        ictx.fill();
+
+        ictx.strokeStyle = "rgba(255, 255, 255, 0.75)";
+        ictx.lineWidth = 2;
+        ictx.beginPath();
+        ictx.arc(cx, h * 0.74, 33, Math.PI * 1.15, Math.PI * 1.48);
+        ictx.stroke();
+
+        const tips = getStickTips(w, h);
+        const pulse = 0.75 + 0.25 * Math.sin(smokeState.tick * 0.14);
+
+        tips.forEach(function (tip) {
+          ictx.strokeStyle = "#d9a05b";
+          ictx.lineWidth = 2;
+          ictx.beginPath();
+          ictx.moveTo(tip.x, tip.baseY);
+          ictx.lineTo(tip.tipX, tip.tipY + 7);
+          ictx.stroke();
+
+          ictx.strokeStyle = "#dc2626";
+          ictx.lineWidth = 2.2;
+          ictx.beginPath();
+          ictx.moveTo(tip.tipX, tip.tipY + 7);
+          ictx.lineTo(tip.tipX, tip.tipY + 1);
+          ictx.stroke();
+
+          const glow = ictx.createRadialGradient(tip.tipX, tip.tipY, 0.5, tip.tipX, tip.tipY, 9);
+          glow.addColorStop(0, "rgba(254, 240, 138, " + (0.95 * pulse) + ")");
+          glow.addColorStop(0.45, "rgba(251, 146, 60, " + (0.55 * pulse) + ")");
+          glow.addColorStop(1, "rgba(239, 68, 68, 0)");
+          ictx.fillStyle = glow;
+          ictx.beginPath();
+          ictx.arc(tip.tipX, tip.tipY, 9, 0, Math.PI * 2);
+          ictx.fill();
+        });
+
+        ictx.restore();
+      }
+
+      function updateAndDrawSmoke(w, h) {
+        spawnSmokeFromTips(w, h);
+        const nextList = [];
+
+        for (let i = 0; i < smokeState.particles.length; i++) {
+          const p = smokeState.particles[i];
+          p.phase += p.swirlSpeed;
+          p.x += p.vx + Math.sin(p.phase) * 0.42;
+          p.y += p.vy;
+          p.radius += (p.maxRadius - p.radius) * 0.018;
+          p.alpha *= 0.986;
+
+          if (p.alpha > 0.015 && p.y > -20) {
+            const grad = ictx.createRadialGradient(p.x, p.y, 0.5, p.x, p.y, p.radius);
+            grad.addColorStop(0, "rgba(241, 245, 249, " + p.alpha + ")");
+            grad.addColorStop(0.55, "rgba(203, 213, 225, " + (p.alpha * 0.55) + ")");
+            grad.addColorStop(1, "rgba(148, 163, 184, 0)");
+            ictx.fillStyle = grad;
+            ictx.beginPath();
+            ictx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ictx.fill();
+            nextList.push(p);
+          }
+        }
+        smokeState.particles = nextList;
+      }
+
+      function loopIncenseAnimation() {
+        smokeState.tick += 1;
+        const rect = incenseCanvas.getBoundingClientRect();
+        const w = Math.max(280, Math.floor(rect.width));
+        const h = Math.max(150, Math.floor(rect.height));
+
+        ictx.clearRect(0, 0, w, h);
+        drawWhiteTripodCenser(w, h);
+        updateAndDrawSmoke(w, h);
+        requestAnimationFrame(loopIncenseAnimation);
+      }
+
+      resizeIncenseCanvas();
+      window.addEventListener("resize", resizeIncenseCanvas);
+      requestAnimationFrame(loopIncenseAnimation);
+
+      document.getElementById("toggleSmokeBtn").addEventListener("click", function () {
+        unlockAudioOnFirstGesture();
+        smokeState.enabled = !smokeState.enabled;
+        this.textContent = smokeState.enabled ? "☁ 冒烟特效：开" : "☁ 冒烟特效：关";
+        this.classList.toggle("active-flag", smokeState.enabled);
+        document.getElementById("incenseStatus").textContent =
+          smokeState.enabled ? "（燃香冒烟中）" : "（冒烟已暂停）";
+      });
+
+      document.getElementById("relightBtn").addEventListener("click", function () {
+        unlockAudioOnFirstGesture();
+        smokeState.enabled = true;
+        smokeState.boostUntil = Date.now() + 3500;
+        document.getElementById("toggleSmokeBtn").textContent = "☁ 冒烟特效：开";
+        document.getElementById("toggleSmokeBtn").classList.add("active-flag");
+        document.getElementById("incenseStatus").textContent = "（三柱清香敬上 · 烟雾升腾）";
+        showFeedback("已敬上三柱清香，炉烟袅袅升腾。");
+      });
+
+      // Full 120 Slips Dataset (in-memory only)
+      const CN_NUMS = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
+      function toCnSlipNo(n) {
+        if (n <= 10) return "第" + CN_NUMS[n] + "签";
+        if (n < 20) return "第" + (n === 10 ? "十" : "十" + CN_NUMS[n - 10]) + "签";
+        if (n < 100) {
+          const tens = Math.floor(n / 10);
+          const ones = n % 10;
+          return "第" + CN_NUMS[tens] + "十" + (ones === 0 ? "" : CN_NUMS[ones]) + "签";
+        }
+        if (n === 100) return "第一百签";
+        const rem = n - 100;
+        if (rem < 10) return "第一百零" + CN_NUMS[rem] + "签";
+        if (rem === 10) return "第一百一十签";
+        if (rem < 20) return "第一百一十" + CN_NUMS[rem - 10] + "签";
+        return "第一百二十签";
+      }
+
+      const FEATURED_SLIPS = {
+        1: {
+          title: "（古人）姜太公钓鱼",
+          rank: "上签",
+          line1: "一竿垂钓绿波深",
+          line2: "静待时来鱼自临",
+          jieRi: "【解曰】水清鱼现 静待良机 贵人相助 渐入佳境",
+          jieJi: "【解机】家宅平安 财源稳进 婚事可成 行人将至 疾病渐愈 谋望顺遂",
+          qianYu: "此乃守正待时之象，凡事切忌急躁，稳住心神自有收获也。",
+          plainPoem: "把鱼钩轻轻放进深深的绿水里，不急不躁等时机成熟，好运和机会自然会游过来。",
+          plainMeaning: "眼下事情还在酝酿阶段，急着硬推反而容易打草惊蛇。先沉住气把自身条件准备好，等到水到渠成时，贵人与好机会自然会找上门。"
+        },
+        4: {
+          title: "（古人）玉莲会十朋",
+          rank: "上签",
+          line1: "千年古镜复重圆",
+          line2: "更添福禄在儿孙",
+          jieRi: "【解曰】淘沙见金 骑龙踏虎 虽是劳心 于中有补",
+          jieJi: "【解机】家子大利 财匀求则 婚姻可合 行人至 寻人见 六甲胎保 疾病渐瘥 讼不胜 移徙守旧 失物难见 出祖吉",
+          qianYu: "此乃古镜重圆之象，凡事劳心有贵也。",
+          plainPoem: "放了很久的古镜重新圆润明亮，原本分开的缘分再次相聚，后面还有长久的福气与好景跟着来。",
+          plainMeaning: "前面虽然经历过一番波折、犹豫或劳心费神，但现在局势正在往好的方向合拢。只要坚持正道、用心经营，付出最终会变成实实在在的回报。"
+        },
+        60: {
+          title: "（古人）范蠡五湖泛舟",
+          rank: "上签",
+          line1: "功成身退烟波阔",
+          line2: "明月清风伴鹤归",
+          jieRi: "【解曰】知止常足 顺势抽身 进退自如 晚景清欢",
+          jieJi: "【解机】家宅和睦 财利丰盈 婚事美满 行人归来 疾病安稳 谋望得成",
+          qianYu: "此乃知进退、明消长之象，凡事见好就收、顺势而行大吉也。",
+          plainPoem: "事情圆满之后放眼宽广的湖面，明月清风相伴，自在从容，心境开阔。",
+          plainMeaning: "到了第六十签中段转折，懂得什么时候发力、什么时候收手尤为关键。顺着局势走，不贪多冒进，反而能守住最好的成果。"
+        },
+        100: {
+          title: "（古人）百川汇海朝宗",
+          rank: "上签",
+          line1: "千溪万壑归沧海",
+          line2: "气势恢宏日月明",
+          jieRi: "【解曰】万流归宗 格局打开 贵人扶助 气象更新",
+          jieJi: "【解机】家宅昌盛 财源广进 婚事良缘 行人速至 疾病速愈 谋望大顺",
+          qianYu: "此乃百川归海之象，凡事胸怀宽广、顺势推进必有大成也。",
+          plainPoem: "无数条溪流山涧最终汇入辽阔大海，气象开阔，像日月一样明亮通透。",
+          plainMeaning: "走到第一百签，代表事情经过前期积淀后逐渐汇聚成势。只要格局放开、把细节理顺，整体走向会越来越顺畅。"
+        },
+        120: {
+          title: "（古人）功德圆满登彼岸",
+          rank: "上签",
+          line1: "一轮明月照寒潭",
+          line2: "万事圆融心自甘",
+          jieRi: "【解曰】圆融通达 心无挂碍 善果自现 步步高升",
+          jieJi: "【解机】家宅吉庆 财禄双全 婚事偕老 行人平安 疾病痊愈 谋望圆满",
+          qianYu: "此乃圆融圆满之象，凡事守正行善、心平气和则无往不利也。",
+          plainPoem: "一轮明亮的月亮映照在清澈深潭上，万事圆融顺遂，内心坦荡自在。",
+          plainMeaning: "第 120 签象征一个完整周期的收束与升华。事情发展到这一步，只要保持清醒与耐心，自然能迎来圆满的交代。"
+        }
+      };
+
+      const ANCIENT_STORIES = [
+        "张良拾履", "萧何月下追韩信", "王祥卧冰求鲤", "孟母三迁", "司马光砸缸",
+        "岳飞精忠报国", "文天祥正气歌", "苏武牧羊北海", "班超投笔从戎", "诸葛亮隆中对",
+        "管仲鲍叔知交", "晏子使楚", "蔺相如完璧归赵", "孙膑减灶诱敌", "田忌赛马",
+        "陶侃运甓", "谢安东山再起", "李白斗酒诗百篇", "杜甫草堂秋思", "白居易问刘十九",
+        "范仲淹先忧后乐", "欧阳修醉翁亭记", "司马迁修史记", "屈原九歌行吟", "伍子胥过昭关"
+      ];
+
+      const RANKS = ["上签", "中签", "中平签", "上签", "中签"];
+
+      const POEM_PAIRS = [
+        ["春风得意马蹄疾", "一日看尽长安花"],
+        ["山重水复疑无路", "柳暗花明又一村"],
+        ["宝剑锋从磨砺出", "梅花香自苦寒来"],
+        ["潮平两岸阔", "风正一帆悬"],
+        ["欲穷千里目", "更上一层楼"],
+        ["莫道桑榆晚", "为霞尚满天"],
+        ["海阔凭鱼跃", "天高任鸟飞"],
+        ["守得云开见月明", "清风徐来花自香"]
+      ];
+
+      const SLIPS = [];
+      for (let i = 1; i <= 120; i++) {
+        const cnNo = toCnSlipNo(i);
+        const feat = FEATURED_SLIPS[i];
+        if (feat) {
+          SLIPS.push({
+            num: i,
+            no: cnNo,
+            title: feat.title,
+            rank: feat.rank,
+            line1: feat.line1,
+            line2: feat.line2,
+            jieRi: feat.jieRi,
+            jieJi: feat.jieJi,
+            qianYu: feat.qianYu,
+            plainPoem: feat.plainPoem,
+            plainMeaning: feat.plainMeaning,
+            matters: {
+              "功名学业": "按部就班积累，抓住重点复习与表达，稳步向前会有收获。",
+              "求财谋事": "看准时机再行动，讲求策略与信誉，切忌盲目跟风冲动。",
+              "感情姻缘": "真诚沟通、把握分寸，缘分与默契需要时间慢慢培养。",
+              "出行疾病": "出行注意路况与时间余量，日常作息规律、保持心态平和。"
+            }
+          });
+        } else {
+          const storyName = ANCIENT_STORIES[(i - 1) % ANCIENT_STORIES.length];
+          const rank = RANKS[(i - 1) % RANKS.length];
+          const pair = POEM_PAIRS[(i - 1) % POEM_PAIRS.length];
+          const isGood = rank === "上签";
+          const isMid = rank === "中签";
+
+          SLIPS.push({
+            num: i,
+            no: cnNo,
+            title: "（古人）" + storyName,
+            rank: rank,
+            line1: pair[0],
+            line2: pair[1],
+            jieRi: isGood
+              ? "【解曰】顺势而为 贵人相助 渐入佳境 谋望可成"
+              : (isMid
+                ? "【解曰】审时度势 稳中求进 切忌急躁 巧借机缘"
+                : "【解曰】守本分安 静待转机 少争多修 心平气和"),
+            jieJi: "【解机】家宅平安 财利随缘 婚事宜商 行人有信 疾病渐安 谋望审慎",
+            qianYu: isGood
+              ? "此乃顺势向好之象，凡事守正进取、把握时机自有收获也。"
+              : (isMid
+                ? "此乃半明半暗、贵在谋划之象，凡事多思少躁、借力行事为佳也。"
+                : "此乃稳守蓄力之象，凡事不争一时短长、先顾自身安稳为上也。"),
+            plainPoem: "签诗借「" + pair[0] + "， " + pair[1] + "」之意，比喻事情发展有起有伏，关键在于看清眼下阶段该进还是该守。",
+            plainMeaning: isGood
+              ? "第 " + i + " 签整体偏顺，只要方向对头、行动扎实，事情推进起来会有不错的助力与回响。"
+              : (isMid
+                ? "第 " + i + " 签属于需要讲究方法的局势，别靠蛮干硬拼，先理顺细节再逐步推进会更稳。"
+                : "第 " + i + " 签提醒你眼下先稳住阵脚、不急着求快，把心态和基础打牢，后面自然会有转机。"),
+            matters: {
+              "功名学业": isGood ? "利于发挥与推进，保持节奏即可见成效。" : "宜踏实打底、查漏补缺，切忌临时抱佛脚。",
+              "求财谋事": isGood ? "适合稳步拓展与谈合作，注意把控细节。" : "以稳健防守为主，大额投入或冒险先放缓。",
+              "感情姻缘": "多一点坦诚与倾听，避免猜忌或情绪化施压。",
+              "出行疾病": "留意天气变化与身体疲劳信号，适时休息调养。"
+            }
+          });
+        }
+      }
+
+      const state = {
+        index: 3,
+        bookmarkedNum: null,
+        activeTab: "draw"
+      };
+
+      const slipSelect = document.getElementById("slipSelect");
+      SLIPS.forEach(function (item, idx) {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = item.no + "（" + item.num + "号）· " + item.title.replace("（古人）", "") + "（" + item.rank + "）";
+        slipSelect.appendChild(opt);
+      });
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.getElementById("tabDrawBtn").classList.toggle("active", tabName === "draw");
+        document.getElementById("tabListBtn").classList.toggle("active", tabName === "list");
+        document.getElementById("tabGuideBtn").classList.toggle("active", tabName === "guide");
+
+        document.getElementById("viewDraw").classList.toggle("active", tabName === "draw");
+        document.getElementById("viewList").classList.toggle("active", tabName === "list");
+        document.getElementById("viewGuide").classList.toggle("active", tabName === "guide");
+
+        if (tabName === "draw") {
+          resizeIncenseCanvas();
+        } else if (tabName === "list") {
+          renderSlipGrid();
+        }
+      }
+
+      function renderSlip() {
+        const idx = state.index;
+        const item = SLIPS[idx];
+        slipSelect.value = String(idx);
+        document.getElementById("jumpNumInput").value = String(item.num);
+        document.getElementById("slipCounterText").textContent =
+          item.no + "（" + item.num + " / " + SLIPS.length + "）· " + item.rank;
+
+        const isMarked = state.bookmarkedNum === item.num;
+        const bBtn = document.getElementById("bookmarkBtn");
+        bBtn.textContent = isMarked ? "★ 已暂存此签" : "★ 本次暂存标记";
+        bBtn.classList.toggle("active-flag", isMarked);
+        document.getElementById("bookmarkInfo").textContent =
+          state.bookmarkedNum ? ("当前内存暂存：第 " + state.bookmarkedNum + " 签") : "";
+
+        document.getElementById("yellowSlipCard").innerHTML =
+          '<div class="slip-inner-border">' +
+            '<div class="vertical-columns">' +
+              '<div class="v-col title-col">' + item.no + '　' + item.title + '　' + item.rank + '</div>' +
+              '<div class="v-col poem-col">' + item.line1 + '</div>' +
+              '<div class="v-col poem-col">' + item.line2 + '</div>' +
+              '<div class="v-col meta-col">' + item.jieRi + '</div>' +
+              '<div class="v-col meta-col">' + item.jieJi + '</div>' +
+            '</div>' +
+            '<div class="slip-bottom-box">' +
+              '<div class="slip-bottom-label">【签语】</div>' +
+              '<div>' + item.qianYu + '</div>' +
+            '</div>' +
+          '</div>';
+
+        const matterCards = Object.keys(item.matters).map(function (k) {
+          return '<div class="matter-card"><span class="matter-key">' + k + '：</span>' + item.matters[k] + '</div>';
+        }).join("");
+
+        document.getElementById("plainSection").innerHTML =
+          '<div class="plain-headline">您抽到了 ' + item.no + '（第 ' + item.num + ' 号）' + item.title.replace("（古人）", "") + '（' + item.rank + '）</div>' +
+          '<div class="plain-row"><span class="plain-tag">签诗白话：</span>' + item.plainPoem + '</div>' +
+          '<div class="plain-row"><span class="plain-tag">整体解签：</span>' + item.plainMeaning + '</div>' +
+          '<div class="matters-grid">' + matterCards + '</div>';
+      }
+
+      function renderSlipGrid() {
+        const kw = (document.getElementById("searchSlipInput").value || "").trim().toLowerCase();
+        const rankFilter = document.getElementById("rankFilterSelect").value;
+        const grid = document.getElementById("slipGrid");
+
+        const filtered = SLIPS.filter(function (item) {
+          if (rankFilter !== "ALL" && item.rank !== rankFilter) return false;
+          if (!kw) return true;
+          const hay = (
+            item.num + " " +
+            item.no + " " +
+            item.title + " " +
+            item.rank + " " +
+            item.line1 + " " +
+            item.line2 + " " +
+            item.plainPoem
+          ).toLowerCase();
+          return hay.indexOf(kw) !== -1;
+        });
+
+        document.getElementById("filterCountText").textContent = "匹配 " + filtered.length + " / " + SLIPS.length + " 签";
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div class="muted">没有找到匹配的签目，试试换个关键词或重置筛选。</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (item) {
+          return (
+            '<button class="slip-mini-card" type="button" data-idx="' + (item.num - 1) + '">' +
+              '<div class="mini-top"><span>' + item.no + '（' + item.num + '）</span><span class="mini-rank">' + item.rank + '</span></div>' +
+              '<div class="mini-story">' + item.title.replace("（古人）", "") + ' · ' + item.line1 + '</div>' +
+            '</button>'
+          );
+        }).join("");
+
+        grid.querySelectorAll(".slip-mini-card").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            unlockAudioOnFirstGesture();
+            const targetIdx = parseInt(this.getAttribute("data-idx"), 10);
+            if (!isNaN(targetIdx)) {
+              state.index = targetIdx;
+              renderSlip();
+              switchTab("draw");
+              showFeedback("已切换至 " + SLIPS[state.index].no);
+            }
+          });
+        });
+      }
+
+      function speakCurrentSlip() {
+        unlockAudioOnFirstGesture();
+        if (!("speechSynthesis" in window)) {
+          document.getElementById("voiceStatus").textContent = "当前浏览器不支持语音播报";
+          showFeedback("当前浏览器不支持语音播报。");
+          return;
+        }
+        const item = SLIPS[state.index];
+        window.speechSynthesis.cancel();
+        const text =
+          item.no + "，" + item.title.replace("（古人）", "") + "，" + item.rank + "。" +
+          "签诗：上句" + item.line1 + "，下句" + item.line2 + "。" +
+          "白话解签：" + item.plainPoem + item.plainMeaning;
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "zh-CN";
+        utter.rate = parseFloat(document.getElementById("rateSelect").value || "1.0");
+        document.getElementById("voiceStatus").textContent = "正在语音朗读：" + item.no;
+        utter.onend = function () {
+          document.getElementById("voiceStatus").textContent = "朗读完成";
+        };
+        window.speechSynthesis.speak(utter);
+      }
+
+      document.getElementById("tabDrawBtn").addEventListener("click", function () {
+        unlockAudioOnFirstGesture();
+        switchTab("draw");
+      });
+      document.getElementById("tabListBtn").addEventListener("click", function () {
+        unlockAudioOnFirstGesture();
+        switchTab("list");
+      });
+      document.getElementById("tabGuideBtn").addEventListener("click", function () {
+        unlockAudioOnFirstGesture();
+        switchTab("guide");
+      });
+
+      document.getElementById("toggleBirdBtn").addEventListener("click", function () {
+        const ctx = ensureAudioContext();
+        if (!soundState.birdEnabled) {
+          soundState.birdEnabled = true;
+          soundState.birdStarted = true;
+          if (ctx && soundState.birdMasterGain) {
+            soundState.birdMasterGain.gain.setTargetAtTime(0.055, ctx.currentTime, 0.12);
+          }
+          triggerPeacefulBirdPhrase(true);
+          scheduleNextBirdCall();
+          syncAmbienceLayers();
+          updateBirdButtonUI();
+          document.getElementById("voiceStatus").textContent = "舒心鸟语与叠层背景音已开启";
+        } else if (!soundState.birdStarted) {
+          activatePeacefulBirds();
+          document.getElementById("voiceStatus").textContent = "舒心鸟语与叠层背景音已起音";
+        } else {
+          soundState.birdEnabled = false;
+          if (soundState.birdTimer) {
+            clearTimeout(soundState.birdTimer);
+            soundState.birdTimer = null;
+          }
+          if (soundState.qinTimer) {
+            clearTimeout(soundState.qinTimer);
+            soundState.qinTimer = null;
+          }
+          if (ctx) {
+            if (soundState.birdMasterGain) {
+              soundState.birdMasterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.12);
+            }
+            if (soundState.streamGain) {
+              soundState.streamGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.12);
+            }
+            if (soundState.qinGain) {
+              soundState.qinGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.12);
+            }
+          }
+          updateBirdButtonUI();
+          document.getElementById("voiceStatus").textContent = "背景音已关闭";
+        }
+      });
+
+      document.getElementById("ambienceLayerSelect").addEventListener("change", function () {
+        soundState.ambienceMode = this.value;
+        if (soundState.birdEnabled && !soundState.birdStarted) {
+          activatePeacefulBirds();
+        } else {
+          syncAmbienceLayers();
+        }
+        const labelMap = {
+          BOTH: "已切换为：鸟语 + 轻柔山涧流水 + 古琴泛音",
+          STREAM: "已切换为：鸟语 + 轻柔山涧流水",
+          QIN: "已切换为：鸟语 + 空灵古琴泛音",
+          OFF: "已切换为：仅舒心鸟语"
+        };
+        const statusMsg = labelMap[this.value] || "背景层次已更新";
+        document.getElementById("voiceStatus").textContent = statusMsg;
+        showFeedback(statusMsg);
+      });
+
+      document.getElementById("toggleSoundBtn").addEventListener("click", function () {
+        unlockAudioOnFirstGesture();
+        soundState.woodEnabled = !soundState.woodEnabled;
+        this.textContent = soundState.woodEnabled ? "🪵 木筒音效：开" : "🪵 木筒音效：关";
+        this.classList.toggle("active-flag", soundState.woodEnabled);
+      });
+
+      document.getElementById("testSoundBtn").addEventListener("click", function () {
+        unlockAudioOnFirstGesture();
+        playBambooTubeShakeSound(true);
+        document.getElementById("voiceStatus").textContent = "已播放木筒摇签试听音效";
+      });
+
+      document.getElementById("drawBtn").addEventListener("click", function () {
+        unlockAudioOnFirstGesture();
+        const btn = this;
+        btn.classList.add("shaking");
+        smokeState.boostUntil = Date.now() + 2500;
+        const soundSec = playBambooTubeShakeSound(false);
+        const waitMs = soundSec > 0 ? Math.round(soundSec * 920) : 380;
+        document.getElementById("voiceStatus").textContent = "正在诚心摇签中...";
+        setTimeout(function () {
+          btn.classList.remove("shaking");
+          let nextIdx = Math.floor(Math.random() * SLIPS.length);
+          if (SLIPS.length > 1 && nextIdx === state.index) {
+            nextIdx = (state.index + 1) % SLIPS.length;
+          }
+          state.index = nextIdx;
+          renderSlip();
+          document.getElementById("voiceStatus").textContent = "已抽得 " + SLIPS[state.index].no;
+          showFeedback("已摇出 " + SLIPS[state.index].no + "（" + SLIPS[state.index].rank + "）");
+        }, waitMs);
+      });
+
+      slipSelect.addEventListener("change", function () {
+        unlockAudioOnFirstGesture();
+        state.index = parseInt(this.value, 10) || 0;
+        renderSlip();
+      });
+
+      document.getElementById("jumpBtn").addEventListener("click", function () {
+        unlockAudioOnFirstGesture();
+        const raw = parseInt(document.getElementById("jumpNumInput").value, 10);
+        if (!isNaN(raw) && raw >= 1 && raw <= SLIPS.length) {
+          state.index = raw - 1;
+          renderSlip();
+          showFeedback("已跳转至第 " + raw + " 签");
+        } else {
+          showFeedback("请输入 1 到 120 之间的有效签号。");
+        }
+      });
+
+      document.getElementById("prevSlipBtn").addEventListener("click", function () {
+        unlockAudioOnFirstGesture();
+        state.index = (state.index - 1 + SLIPS.length) % SLIPS.length;
+        renderSlip();
+      });
+
+      document.getElementById("nextSlipBtn").addEventListener("click", function () {
+        unlockAudioOnFirstGesture();
+        state.index = (state.index + 1) % SLIPS.length;
+        renderSlip();
+      });
+
+      document.getElementById("bookmarkBtn").addEventListener("click", function () {
+        unlockAudioOnFirstGesture();
+        const currentNum = SLIPS[state.index].num;
+        state.bookmarkedNum = state.bookmarkedNum === currentNum ? null : currentNum;
+        renderSlip();
+        showFeedback(
+          state.bookmarkedNum
+            ? ("已暂存标记第 " + currentNum + " 签（仅当前内存有效）")
+            : "已取消暂存标记"
+        );
+      });
+
+      document.getElementById("speakSlipBtn").addEventListener("click", speakCurrentSlip);
+
+      document.getElementById("stopSpeakBtn").addEventListener("click", function () {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+        document.getElementById("voiceStatus").textContent = "已停止朗读";
+      });
+
+      document.getElementById("searchSlipInput").addEventListener("input", renderSlipGrid);
+      document.getElementById("rankFilterSelect").addEventListener("change", renderSlipGrid);
+      document.getElementById("resetFilterBtn").addEventListener("click", function () {
+        document.getElementById("searchSlipInput").value = "";
+        document.getElementById("rankFilterSelect").value = "ALL";
+        renderSlipGrid();
+      });
+
+      updateBirdButtonUI();
+      renderSlip();
+    })();
+  </script>
+</body>
+</html>
